@@ -27,17 +27,7 @@ pipeline {
                 sh 'docker push shubh9828/flaskapp1:$BUILD_NUMBER'
             }
         }
-        stage('K8s Deploy') {
-            steps {
-                script {
-                    withAWS(credentials: 'AWS_CREDS', region: 'us-east-1') {
-                        sh 'kubectl version'
-                        sh 'aws eks update-kubeconfig --name $EKS_CLUSTER_NAME --region us-east-1'
-                        sh 'kubectl apply -f deployment.yaml'
-                    }
-                }
-            }
-        }
+        
 }
 post {
         always {
