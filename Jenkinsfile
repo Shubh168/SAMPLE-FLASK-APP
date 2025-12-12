@@ -9,7 +9,7 @@ pipeline {
 
         stage('Build image') {
             steps {  
-                sh 'docker build -t kbindesh/flaskapp:$BUILD_NUMBER .'
+                sh 'docker build -t shubh9828/flaskapp1:$BUILD_NUMBER .'
             }
         }
         stage('Test image'){
@@ -24,7 +24,7 @@ pipeline {
         }
         stage('Push image') {
             steps{
-                sh 'docker push kbindesh/flaskapp:$BUILD_NUMBER'
+                sh 'docker push shubh9828/flaskapp1:$BUILD_NUMBER'
             }
         }
         stage('K8s Deploy') {
